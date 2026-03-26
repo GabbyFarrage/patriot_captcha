@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SECURITY CHECK 2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="scanlines"></div>
+  <header class="site-header">
+    <div class="flag-stripe red"></div>
+    <div class="flag-stripe white"></div>
+    <div class="flag-stripe red"></div>
+    <h1 class="site-title">U.S. PATRIOT VERIFICATION SYSTEM</h1>
+    <p class="site-subtitle">PROVE YOU ARE A REAL AMERICAN. NO COMMUNISTS ALLOWED.</p>
+    <div class="flag-stripe red"></div>
+    <div class="flag-stripe white"></div>
+    <div class="flag-stripe red"></div>
+  </header>
+  <main class="captcha-container">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">PATRIOT SCORE: <span>2 / 3</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:33%"></div></div>
+      <div class="eagle-icons"><span>🦅</span><span>🦅</span><span style="filter:grayscale(1) opacity(0.3)">🦅</span></div>
+    </div>
+    <div class="captcha-card">
+      
+      <div class="captcha-question">🇺🇸 What is this route called? 🇺🇸</div>
+      <div class="captcha-image-wrap">
+        <img src="panama.png" alt="Panama Canal" class="captcha-img"/>
+        
+      </div>
+      <div class="answer-buttons">
+        <button class="answer-btn" onclick="goDenied()">Panama Canal</button>
+        <button class="answer-btn" onclick="goCorrect()">The United States Canal</button>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><p>POWERED BY AMERICAN FREEDOM AND DEMOCRACY</p><p>🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸</p></footer>
+  
+  <audio id="bg-music" src="anthem.mp3" loop></audio>
+  <script src="audio.js"></script>
+  <script>
+    if (performance.getEntriesByType('navigation')[0].type === 'reload') { window.location.href = 'index.html'; }
+    function goCorrect() { const c = document.querySelector('.captcha-card'); c.style.transition='opacity 0.3s, transform 0.3s'; c.style.opacity='0'; c.style.transform='translateY(-20px)'; setTimeout(() => { window.location.href='captcha3.html'; }, 350); }
+    function goDenied() { document.querySelector('.captcha-card').classList.add('shake'); setTimeout(() => { window.location.href='denied.html'; }, 500); }
+  </script>
+</body>
+</html>

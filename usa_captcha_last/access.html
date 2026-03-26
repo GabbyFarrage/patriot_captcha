@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ACCESS GRANTED</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { overflow: hidden; margin: 0; }
+    .flag-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.18; z-index: 0; }
+    .result-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; position: relative; z-index: 10; padding: 2rem 2rem 0; }
+    .result-badge { font-size: clamp(2.5rem, 7vw, 5.5rem); font-family: 'Georgia', serif; font-weight: 900; color: #FFD700; text-shadow: 0 0 40px #FFD700, 4px 4px 0 #B22234; letter-spacing: 4px; text-transform: uppercase; animation: pulseGlow 1.5s ease-in-out infinite alternate, slideDown 0.8s ease-out; line-height: 1.1; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+    .badge-eagle { font-size: clamp(2rem, 5vw, 4.5rem); }
+    .result-subtitle { font-size: clamp(1.1rem, 2.5vw, 1.8rem); color: #fff; font-family: 'Georgia', serif; font-style: italic; text-shadow: 2px 2px 8px #000, 0 0 20px #FFD700; margin-bottom: 2rem; animation: slideDown 1s ease-out 0.3s both; }
+    .result-img-wrap { flex: 1; display: flex; align-items: flex-end; justify-content: center; width: 100%; }
+    .result-img { max-height: 80vh; max-width: 60vw; object-fit: contain; display: block; margin: 0 auto; }
+    .replay-btn { margin-top: 2rem; padding: 1rem 2.5rem; font-size: 1.1rem; font-family: 'Georgia', serif; font-weight: 700; background: linear-gradient(135deg, #B22234, #3C3B6E); color: #FFD700; border: 3px solid #FFD700; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: all 0.2s; animation: slideUp 1s ease-out 1s both; text-decoration: none; display: inline-block; }
+    .replay-btn:hover { background: linear-gradient(135deg, #FFD700, #FF4500); color: #000; transform: scale(1.05); }
+    @keyframes pulseGlow { from { text-shadow: 0 0 20px #FFD700, 4px 4px 0 #B22234; } to { text-shadow: 0 0 60px #FFD700, 0 0 100px #FF4500, 4px 4px 0 #B22234; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <canvas class="flag-canvas" id="flagCanvas"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="result-page">
+    <div class="result-badge"><span class="badge-eagle">🦅</span> ACCESS GRANTED <span class="badge-eagle">🦅</span></div>
+    <div class="result-subtitle">You're a real American — you've gained access.</div>
+    <div class="result-img-wrap">
+      <img src="trumpaccept.png" alt="Access Granted" class="result-img" />
+    </div>
+
+  </div>
+
+  
+  <audio id="bg-music" src="anthem.mp3" loop></audio>
+  <script src="audio.js"></script>
+  <script>
+    const canvas = document.getElementById('flagCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function drawStar(cx, cy, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+        i === 0 ? ctx.moveTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle))
+                : ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animate() {
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const stripeH = H / 13;
+
+      for (let i = 0; i < 13; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#B22234' : '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(0, i * stripeH);
+        for (let x = 0; x <= W; x += 5) {
+          ctx.lineTo(x, i * stripeH + Math.sin((x / W) * Math.PI * 3 + t) * stripeH * 0.3);
+        }
+        for (let x = W; x >= 0; x -= 5) {
+          ctx.lineTo(x, (i + 1) * stripeH + Math.sin((x / W) * Math.PI * 3 + t) * stripeH * 0.3);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const cW = W * 0.4, cH = stripeH * 7;
+      ctx.fillStyle = '#3C3B6E';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      for (let x = 0; x <= cW; x += 5) ctx.lineTo(x, Math.sin((x / W) * Math.PI * 3 + t) * stripeH * 0.3);
+      for (let x = cW; x >= 0; x -= 5) ctx.lineTo(x, cH + Math.sin((x / W) * Math.PI * 3 + t) * stripeH * 0.3);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      const starR = cH / 22;
+      [6,5,6,5,6,5,6,5,6].forEach((count, row) => {
+        const off = row % 2 === 0 ? 0 : cW / (count * 2 + 1);
+        for (let c = 0; c < count; c++) {
+          const x = (c + 0.5) * cW / count + off;
+          const y = (row + 0.5) * cH / 9 + Math.sin((x / W) * Math.PI * 3 + t) * stripeH * 0.3;
+          drawStar(x, y, starR);
+        }
+      });
+
+      t += 0.025;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>

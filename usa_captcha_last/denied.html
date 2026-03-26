@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ACCESS DENIED</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { overflow: hidden; margin: 0; }
+    .result-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; position: relative; z-index: 10; padding: 2rem 2rem 0; }
+    .result-badge { font-size: clamp(2.5rem, 7vw, 5.5rem); font-family: 'Georgia', serif; font-weight: 900; color: #FF0000; text-shadow: 0 0 40px #FF0000, 4px 4px 0 #000; letter-spacing: 4px; text-transform: uppercase; animation: flickerRed 0.8s ease-in-out infinite alternate, slideDown 0.6s ease-out; line-height: 1.1; margin-bottom: 1rem; }
+    .result-subtitle { font-size: clamp(1.1rem, 2.5vw, 1.8rem); color: #FFD700; font-family: 'Georgia', serif; font-style: italic; font-weight: 700; text-shadow: 2px 2px 8px #000; margin-bottom: 2rem; animation: slideDown 1s ease-out 0.3s both; }
+    .result-img-wrap { flex: 1; display: flex; align-items: flex-end; justify-content: center; width: 100%; }
+    .result-img { max-height: 80vh; max-width: 60vw; object-fit: contain; display: block; margin: 0 auto; }
+    .retry-btn { margin-top: 2rem; padding: 1rem 2.5rem; font-size: 1.1rem; font-family: 'Georgia', serif; font-weight: 700; background: linear-gradient(135deg, #3C3B6E, #B22234); color: #FFD700; border: 3px solid #FFD700; border-radius: 4px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; transition: all 0.2s; text-decoration: none; display: inline-block; animation: slideDown 1s ease-out 1s both; }
+    .retry-btn:hover { background: linear-gradient(135deg, #FFD700, #FF4500); color: #000; transform: scale(1.05); }
+    @keyframes flickerRed { from { opacity: 1; text-shadow: 0 0 20px #FF0000, 4px 4px 0 #000; } to { opacity: 0.75; text-shadow: 0 0 80px #FF0000, 4px 4px 0 #000; } }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shakeImg { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-15px);} 40%{transform:translateX(15px);} 60%{transform:translateX(-10px);} 80%{transform:translateX(10px);} }
+  </style>
+</head>
+<body>
+  <canvas id="alarmCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="result-page">
+    <div class="result-badge">🚫 ACCESS DENIED 🚫</div>
+    <div class="result-subtitle">No good — get out!</div>
+    <div class="result-img-wrap">
+      <img src="trumpgetout.png" alt="Access Denied" class="result-img" />
+    </div>
+
+  </div>
+
+  
+  <audio id="bg-music" src="anthem.mp3" loop></audio>
+  <script src="audio.js"></script>
+</body>
+</html>

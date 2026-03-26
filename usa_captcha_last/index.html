@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AMERICAN SECURITY VERIFICATION</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .landing-wrap { position:relative; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh; text-align:center; padding:2rem; }
+    .landing-eagle { font-size:5rem; animation:eaglePulse 2s ease-in-out infinite alternate; margin-bottom:1.5rem; }
+    .typewriter-text { font-family:'Georgia','Times New Roman',serif; font-size:clamp(0.95rem,2.5vw,1.3rem); font-weight:700; letter-spacing:4px; color:var(--white); max-width:620px; line-height:2.2; text-transform:uppercase; text-align:center; margin-bottom:2rem; min-height:160px; }
+    .start-btn { font-family:'Georgia','Times New Roman',serif; font-size:clamp(1.1rem,3vw,1.8rem); font-weight:900; letter-spacing:4px; padding:1.2rem 3rem; background:#B22234; color:#fff; border:none; border-radius:4px; cursor:pointer; text-transform:uppercase; text-decoration:none; display:none; transition:all 0.2s; }
+    .start-btn:hover { background:#8B0000; transform:scale(1.05); }
+    .warning-text { margin-top:1.5rem; font-size:0.85rem; color:rgba(255,255,255,0.45); letter-spacing:2px; text-transform:uppercase; }
+    @keyframes eaglePulse { from{transform:scale(1) rotate(-3deg);} to{transform:scale(1.1) rotate(3deg);} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+    .cursor { display:inline-block; width:2px; height:1em; background:var(--white); vertical-align:middle; margin-left:2px; animation:blink 0.6s infinite; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="scanlines"></div>
+  <header class="site-header">
+    <div class="flag-stripe red"></div>
+    <div class="flag-stripe white"></div>
+    <div class="flag-stripe red"></div>
+    <h1 class="site-title">U.S. PATRIOT VERIFICATION SYSTEM</h1>
+    <p class="site-subtitle">PROVE YOU ARE A REAL AMERICAN. NO COMMUNISTS ALLOWED.</p>
+    <div class="flag-stripe red"></div>
+    <div class="flag-stripe white"></div>
+    <div class="flag-stripe red"></div>
+  </header>
+  <div class="landing-wrap">
+    <div class="landing-eagle">🦅</div>
+    <div class="typewriter-text" id="typewriter"></div>
+    <a href="captcha1.html" class="start-btn" id="start-btn">🇺🇸 BEGIN VERIFICATION 🇺🇸</a>
+    <p class="warning-text">⚠️ Non-patriots will be detected and removed ⚠️</p>
+  </div>
+  <footer class="site-footer">
+    <p>POWERED BY AMERICAN FREEDOM AND DEMOCRACY</p>
+    <p>🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸 &nbsp; 🇺🇸</p>
+  </footer>
+  
+  <audio id="bg-music" src="anthem.mp3" loop></audio>
+  <script src="audio.js"></script>
+  <script>
+    const lines = [
+      "ATTENTION CITIZEN.",
+      "SECURE AMERICAN ZONE AHEAD.",
+      "PASS 3 CHECKS TO GAIN ACCESS.",
+      "ONE WRONG ANSWER — YOU'RE OUT.",
+      "GOD BLESS AMERICA. 🇺🇸"
+    ];
+    const el = document.getElementById('typewriter');
+    const btn = document.getElementById('start-btn');
+    let lineIdx = 0, charIdx = 0, built = '';
+    function type() {
+      if (lineIdx >= lines.length) {
+        el.innerHTML = built.replace(/\n/g, '<br>');
+        btn.style.display = 'inline-block';
+        btn.style.animation = 'fadeIn 0.5s ease';
+        return;
+      }
+      const line = lines[lineIdx];
+      if (charIdx < line.length) {
+        built += line[charIdx];
+        el.innerHTML = built.replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+        charIdx++;
+        setTimeout(type, 45);
+      } else {
+        built += '\n';
+        lineIdx++;
+        charIdx = 0;
+        setTimeout(type, 400);
+      }
+    }
+    setTimeout(type, 500);
+  </script>
+</body>
+</html>

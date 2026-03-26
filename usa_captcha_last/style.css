@@ -1,0 +1,293 @@
+:root {
+  --red: #B22234;
+  --white: #F5F5F0;
+  --blue: #3C3B6E;
+  --gold: #FFFFFF;
+  --dark: #0a0a1a;
+  --glow-red: rgba(178,34,52,0.5);
+  --glow-gold: rgba(255,215,0,0.5);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background-color: var(--dark);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(60,59,110,0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(178,34,52,0.3) 0%, transparent 60%);
+  min-height: 100vh;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  color: var(--white);
+  position: relative;
+  overflow-x: hidden;
+}
+.scanlines {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px, transparent 2px,
+    rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+}
+.stars-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(2px 2px at 15% 80%, rgba(255,215,0,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 90%, rgba(255,215,0,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.8) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.site-header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 1rem 2rem;
+}
+.flag-stripe { height: 10px; width: 100%; }
+.flag-stripe.red   { background: var(--red);  }
+.flag-stripe.white { background: var(--white); }
+.site-title {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.4rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--white);
+  text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--blue);
+  letter-spacing: 4px;
+  padding: 1.5rem 1rem 0.5rem;
+  text-transform: uppercase;
+  animation: titlePulse 3s ease-in-out infinite alternate;
+}
+.site-subtitle {
+  font-size: clamp(0.6rem, 1.8vw, 0.95rem);
+  color: var(--white);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding-bottom: 1.5rem;
+  opacity: 0.9;
+}
+@keyframes titlePulse {
+  from { text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--blue); }
+  to   { text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--blue); }
+}
+.captcha-container {
+  position: relative;
+  z-index: 10;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+.progress-bar-wrap { margin-bottom: 2.5rem; text-align: center; }
+.progress-label {
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+.progress-track {
+  width: 100%;
+  height: 16px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), #FFFFFF);
+  border-radius: 8px;
+  transition: width 0.6s ease;
+}
+.eagle-icons { margin-top: 0.6rem; font-size: 1.8rem; letter-spacing: 8px; }
+.captcha-card {
+  background: linear-gradient(145deg, rgba(10,10,30,0.95), rgba(30,10,10,0.95));
+  border: 3px solid #FFFFFF;
+  border-radius: 4px;
+  padding: 2rem;
+  animation: cardIn 0.5s ease-out both;
+  position: relative;
+  overflow: hidden;
+}
+.captcha-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--white), var(--blue), var(--white), var(--red));
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.captcha-number {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--red);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+}
+.captcha-question {
+  font-size: clamp(1.2rem, 3.5vw, 1.9rem);
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.captcha-image-wrap {
+  position: relative;
+  margin-bottom: 1.75rem;
+  border: 3px solid var(--blue);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(60,59,110,0.6);
+}
+.captcha-img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  display: block;
+}
+.image-overlay-text {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  padding: 1.2rem 1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: var(--white);
+  text-align: center;
+  text-transform: uppercase;
+}
+.answer-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.answer-btn {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 1.1rem 1rem;
+  border: 3px solid rgba(255,255,255,0.35);
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  background: linear-gradient(135deg, rgba(60,59,110,0.5), rgba(10,10,30,0.8));
+  color: var(--white);
+}
+.answer-btn:hover {
+  background: linear-gradient(135deg, rgba(60,59,110,0.8), rgba(178,34,52,0.5));
+  border-color: var(--white);
+  transform: scale(1.06);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+.shake { animation: wrongShake 0.4s ease-out both; }
+.site-footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 2px solid rgba(255,215,0,0.2);
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  color: rgba(255,215,0,0.5);
+  line-height: 2;
+  text-transform: uppercase;
+}
+.landing-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 2rem;
+}
+.landing-badge {
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--white);
+  background: linear-gradient(135deg, rgba(178,34,52,0.4), rgba(60,59,110,0.4));
+  border: 2px solid #FFFFFF;
+  border-radius: 4px;
+  padding: 1.2rem 2rem;
+  margin-bottom: 2rem;
+  max-width: 620px;
+  line-height: 2;
+  text-transform: uppercase;
+}
+.landing-eagle {
+  font-size: 5rem;
+  animation: eaglePulse 2s ease-in-out infinite alternate;
+  margin-bottom: 1.5rem;
+}
+.start-btn {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  padding: 1.2rem 3rem;
+  background: linear-gradient(135deg, var(--red), var(--blue));
+  color: var(--white);
+  border: 3px solid #FFFFFF;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+  animation: startPulse 1.5s ease-in-out infinite alternate;
+}
+.start-btn:hover {
+  background: linear-gradient(135deg, #FFFFFF, var(--red));
+  color: #000;
+  transform: scale(1.05);
+}
+.warning-text {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+@keyframes eaglePulse {
+  from { transform: scale(1) rotate(-3deg); }
+  to   { transform: scale(1.1) rotate(3deg); }
+}
+@keyframes startPulse {
+  from {  }
+  to   {  }
+}
+@media (max-width: 480px) {
+  .answer-buttons { grid-template-columns: 1fr; }
+  .captcha-card { padding: 1.25rem; }
+}
